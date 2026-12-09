@@ -24,6 +24,30 @@
           "value": "判定扣除量子通道运输的自代价后，在任意有限维量子态及二次可观测量代价下是否成立三角不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "There are no trace-one states at dimension zero. The empty family contributes zero cost, so its triangle assertion holds. Rank-deficient states are allowed, and coincident states have zero corrected distance.",
+        "correspondence": {
+          "conclusion": "The corrected distance between the first and last states is at most the sum of the two corrected distances through the middle state.",
+          "correspondence": "An orthonormal basis identifies operators with Fin n matrices and partial traces with the two index sums. Trace cyclicity gives the cost equality, compactness identifies infimum and minimum, and Eq. (5.40) gives the nonnegative square-root input.",
+          "definitions": "Definition 5.4 and Eq. (5.15) on p. 14 define quantum couplings on the tensor product with the dual. Eqs. (5.24) and (5.25) give the squared transport cost, and Eq. (5.42) gives the correction.",
+          "hypotheses": "A finite-dimensional complex Hilbert space, a finite family of self-adjoint observables and three density operators. Finite energy holds automatically for each state and the family is fixed across all pairs.",
+          "reviewer": "site-review-cgFS3z_8KrHHxqpu5Xg8ZakVNqCk4n3hyniIZXodE0E",
+          "scope": "The finite-dimensional triangle assertion is the declared scope. Remark 5.6 mentions possible non-degeneracy assumptions for the separate metric requirement of distinguishing different states.",
+          "source_statement": "De Palma and Trevisan, arXiv:2307.16268v1, §5.3, p. 17, Remark 5.6 and Eq. (5.42), restricted to the triangle inequality in finite dimensions."
+        },
+        "dependencies": "The manuscript uses Definition 5.4 and Eqs. (5.24), (5.25), (5.40), and (5.42). The correspondence uses cyclicity of trace, finite-dimensional compactness of the coupling set, and boundedness of the observable family.",
+        "domains": "All natural dimensions and family sizes are admitted, along with each Hermitian family and every positive semidefinite trace-one triple on Fin n. The cost is defined over all density couplings on the product.",
+        "evidence": {
+          "audit_sha256": "757d75d91cde5e37b1c1e2db0444241db8e6a7ad2e6768bf0f51fedf01202c4f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b2f6582a83484de954fdb07533a659476afa7092b7b9988692340d0b8c14e08"
+        },
+        "nonvacuity": "Positive-dimensional systems admit density states and product couplings. On ℂ² the observable diag(0,1) and coordinate pure states even give a nonzero corrected cross cost.",
+        "preparer": "site-publication-6ef28a7493b55fd166b28a497539543277334302",
+        "reviewer": "site-review-cgFS3z_8KrHHxqpu5Xg8ZakVNqCk4n3hyniIZXodE0E",
+        "source_sha256": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a",
+        "target_digest": "eeca8c1c5bebb464081a780d146895322acf5dd24299be387009cafb60e1665f"
+      },
       "source": {
         "authors": [
           "Giacomo De Palma",
@@ -35,7 +59,7 @@
         "revision": "6ef28a7493b55fd166b28a497539543277334302",
         "sha256": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eeca8c1c5bebb464081a780d146895322acf5dd24299be387009cafb60e1665f"
     }
   }
