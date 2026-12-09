@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-053000-1ECB-DePalmaTrevisanWassersteinTriangle",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\mathcal H\\) be a finite-dimensional complex Hilbert space and \\(A=(A_j)_{j=1}^k\\) any finite family of self-adjoint observables on \\(\\mathcal H\\). For density operators \\(\\rho,\\sigma\\), a coupling \\(\\Pi\\) is a density operator on \\(\\mathcal H\\otimes\\mathcal H^*\\) with \\(\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\sigma\\) and \\(\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}\\). Write \\(\\mathcal C(\\rho,\\sigma)\\) for the set of these couplings and use the quadratic cost\n\\[\nC_A=\\sum_{j=1}^k (A_j\\otimes I-I\\otimes A_j^{\\mathsf T})^2,\\qquad\nD_A^2(\\rho,\\sigma)=\\min_{\\Pi\\in\\mathcal C(\\rho,\\sigma)}\\operatorname{tr}(C_A\\Pi).\n\\]\nSubtract the mean of the two squared self-costs before taking the square root,\n\\[\nd_A(\\rho,\\sigma)=\\sqrt{D_A^2(\\rho,\\sigma)\n-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\sigma,\\sigma)\\bigr)}.\n\\]\nFor every such \\(\\mathcal H\\) and \\(A\\), does every triple of density operators \\(\\rho,\\omega,\\tau\\) satisfy\n\\[\nd_A(\\rho,\\tau)\\le d_A(\\rho,\\omega)+d_A(\\omega,\\tau)\\,?\n\\]",
+          "title": "Triangle inequality for the modified De Palma–Trevisan quantum Wasserstein distance in finite dimensions",
+          "value": "Determines whether subtracting self-costs from the quantum-channel transport cost yields the triangle inequality for arbitrary finite-dimensional states and quadratic observable costs."
+        },
+        "zh": {
+          "statement": "设 \\(\\mathcal H\\) 为有限维复希尔伯特空间，\\(A=(A_j)_{j=1}^k\\) 为其上任意有限组自伴可观测量。对密度算符 \\(\\rho,\\sigma\\)，令 \\(\\mathcal C(\\rho,\\sigma)\\) 为 \\(\\mathcal H\\otimes\\mathcal H^*\\) 上所有满足 \\(\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\sigma\\) 和 \\(\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}\\) 的密度算符 \\(\\Pi\\) 的集合。定义二次代价\n\\[\nC_A=\\sum_{j=1}^k (A_j\\otimes I-I\\otimes A_j^{\\mathsf T})^2,\\qquad\nD_A^2(\\rho,\\sigma)=\\min_{\\Pi\\in\\mathcal C(\\rho,\\sigma)}\\operatorname{tr}(C_A\\Pi).\n\\]\n从平方跨态代价中扣除两项平方自代价的平均值，再取平方根，\n\\[\nd_A(\\rho,\\sigma)=\\sqrt{D_A^2(\\rho,\\sigma)\n-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\sigma,\\sigma)\\bigr)}.\n\\]\n对每个这样的 \\(\\mathcal H\\) 和 \\(A\\)，任意三个密度算符 \\(\\rho,\\omega,\\tau\\) 是否都满足\n\\[\nd_A(\\rho,\\tau)\\le d_A(\\rho,\\omega)+d_A(\\omega,\\tau)\\,?\n\\]",
+          "title": "有限维修正 De Palma–Trevisan 量子 Wasserstein 距离的三角不等式",
+          "value": "判定扣除量子通道运输的自代价后，在任意有限维量子态及二次可观测量代价下是否成立三角不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giacomo De Palma",
+          "Dario Trevisan"
+        ],
+        "locator": "§5.3, p. 17, Remark 5.6 and Eq. (5.42), triangle inequality component. Couplings and the cost are defined in Definition 5.4, p. 14, and §5.2, Eqs. (5.24)–(5.25), p. 15.",
+        "path": "README.md",
+        "prior_credit": "De Palma and Trevisan proposed the self-cost correction and conjectured its metric property in Remark 5.6. Bunth, Pitrik, Titkos, and Virosztek rephrased the conjecture for finite-energy states on separable Hilbert spaces. Their Theorem 1 proves the triangle inequality for a pure middle state or two pure endpoints, and Corollary 4 proves it under condition (36) for the symmetric Pauli qubit cost.",
+        "revision": "6ef28a7493b55fd166b28a497539543277334302",
+        "sha256": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a"
+      },
+      "state": "preparing",
+      "target_digest": "eeca8c1c5bebb464081a780d146895322acf5dd24299be387009cafb60e1665f"
+    }
+  }
 }
