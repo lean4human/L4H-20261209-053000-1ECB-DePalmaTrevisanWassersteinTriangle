@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When n = 0 the trace-one hypothesis has no instances. When k = 0 the sum is zero and each divergence vanishes. If families are read as sets, repeated terms amount to weighting observables by their multiplicities, which can be absorbed by scaling.",
+      "clause": "finite-dimensional-domain",
+      "conclusion": "The resulting statement covers the finite-dimensional case for every family in Eq. (5.24). Both the cost and all three divergences retain the same family.",
+      "definitions": "Choosing an orthonormal basis identifies a finite-dimensional complex Hilbert space with coordinates indexed by Fin n. Self-adjoint operators then have Hermitian matrices.",
+      "dependencies": "The coordinate identification uses an orthonormal basis on the primal space and its dual basis on the second tensor factor. It preserves adjoints and traces.",
+      "hypotheses": "Section 5.2 takes X = Y and observables Rᵢ on that space. Every finite-dimensional operator is bounded, so every state has finite energy for this family.",
+      "nonvacuity": "On ℂ² one may take the observable diag(0,1) and the rank-one projectors onto the two coordinate vectors as states.",
+      "quantifiers": "The outer binders range over every dimension n, every family size k and every ordered assignment of k observables on that space.",
+      "scope_and_credit": "Section 5.2 of De Palma and Trevisan v1 specifies the quadratic observable family. The declared scope is the finite-dimensional triangle component of their Remark 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient and pure states satisfy the same marginal equations as invertible states. No inverse of either marginal enters the definition.",
+      "clause": "states-and-transpose-couplings",
+      "conclusion": "The set comprehension is precisely the full set of density matrices meeting the two marginal equations of Eq. (5.15) in coordinates.",
+      "definitions": "The first sum traces out the dual index b and leaves σ. The second traces out the primal index a and leaves the source transpose. Definition 5.4 names the source σ and the destination ρ, so the manuscript interchanges their labels.",
+      "dependencies": "In an orthonormal basis, the dual action is matrix transpose, and transposition preserves positive semidefiniteness and the trace of a density matrix.",
+      "hypotheses": "IsState imposes positive semidefiniteness and trace one on π and on each state quantified in the proposition. The tensor factors have the same dimension.",
+      "nonvacuity": "The product σ ⊗ ρᵀ is positive semidefinite with trace one. Each partial trace multiplies the other factor by its unit trace, giving the two required margins.",
+      "quantifiers": "The coupling definition applies to every ordered pair of states needed by the target, including the two equal-state pairs used in the correction.",
+      "scope_and_credit": "Definition 5.4 and Eq. (5.15) are due to De Palma and Trevisan. Their Example (5.16) gives the product coupling and fixes the order of the tensor factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a scalar observable the two Kronecker terms cancel. The same cost definition gives zero for every coupling when the family is empty.",
+      "clause": "quadratic-observable-cost",
+      "conclusion": "The real function optimized in Lean agrees with the expectation tr(C_A π) in Eqs. (5.24) and (5.25), including its overall normalization.",
+      "definitions": "The Kronecker difference is Bⱼ = Aⱼ ⊗ I − I ⊗ Aⱼᵀ. Cyclicity gives tr(Bⱼ π Bⱼ) = tr(Bⱼ² π) and linearity sums these traces.",
+      "dependencies": "The comparison uses the finite-matrix identities for transpose and Kronecker products, cyclicity of ordinary trace and trace linearity.",
+      "hypotheses": "Hermiticity of the Aⱼ and positive semidefiniteness of π make each Bⱼ π Bⱼ positive semidefinite, so taking the real part preserves its trace.",
+      "nonvacuity": "For diag(0,1) and the product of different coordinate pure states, the Kronecker difference has square one on the support of the coupling and the cost is one.",
+      "quantifiers": "Each fixed family contributes exactly one summand for every j in Fin k, evaluated on the same coupling π.",
+      "scope_and_credit": "The cost in §5.2 of De Palma and Trevisan is the sum of squared observable differences. Bunth et al. write the same cost in sandwich form in Eq. (10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The compactness and attainment argument applies to singular marginals and to self-couplings. In zero dimension there are no trace-one input states.",
+      "clause": "minimum-over-couplings",
+      "conclusion": "The cost is continuous, hence attains a minimum on this nonempty compact set. Its real infimum is therefore exactly the minimum in Eq. (5.25).",
+      "definitions": "The positive semidefinite trace-one matrices on the product space form a closed and bounded set. The two affine marginal equations cut out a closed subset.",
+      "dependencies": "This equivalence uses finite-dimensional compactness and continuity of the trace polynomial. The finite state hypotheses supply boundedness and nonemptiness.",
+      "hypotheses": "For density input states the product coupling shows nonemptiness. Positivity and trace one bound the eigenvalues of every coupling in the interval [0,1].",
+      "nonvacuity": "The product coupling gives a finite cost in every admissible instance. The definition never needs the default value of sInf for the empty set at the target call sites.",
+      "quantifiers": "For each ordered state pair, the infimum ranges over the cost image of every admissible quantum coupling for the fixed observable family.",
+      "scope_and_credit": "Definition 5.4 supplies the feasible set and De Palma and Trevisan's Eq. (5.25) supplies the minimum; the formalization models the same optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal states the radicand is exactly zero even when the squared self-cost is positive. The formula also permits the two cross states to be distinct with zero divergence.",
+      "clause": "self-cost-correction",
+      "conclusion": "This reproduces Eq. (5.42) on its real domain. The coefficient of each squared self-cost is one half, with a single square root taken after subtraction.",
+      "definitions": "The two self terms are squared transport costs. Lean subtracts their arithmetic mean from the squared cross cost before applying the square root.",
+      "dependencies": "Equation (5.40) supplies the radicand bound and the preceding minimum correspondence identifies all three squared terms, including on the diagonal.",
+      "hypotheses": "Equation (5.40) gives the nonnegative radicand for density input states. The Hermitian hypothesis and Eq. (5.25) identify the costs to which that estimate applies.",
+      "nonvacuity": "For the two coordinate projectors and A = diag(0,1), the cross cost is one and each self-cost is zero because the marginals force the corresponding product coupling.",
+      "quantifiers": "For every ordered pair ρ, σ and the same family A, the formula uses the cross term and the respective self terms at each of the two states.",
+      "scope_and_credit": "The correction is the expression in Remark 5.6 of De Palma and Trevisan. Bunth et al. restate it as Eq. (13) and credit those authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident consecutive states give equality since d_A(ρ,ρ) = 0. Coincident endpoints give a zero left side and a nonnegative right side.",
+      "clause": "triangle-proposition",
+      "conclusion": "The target asserts the positive inequality with the endpoint term bounded by the sum of the two legs. A proof of its negation would refute this finite-dimensional component.",
+      "definitions": "Each side uses Eq. (5.42) at the relevant ordered pair. The endpoint pair is ρ, τ, and the two legs are ρ, ω and ω, τ.",
+      "dependencies": "The formula relies on Eq. (5.42) and the finite-dimensional definitions above. The additional middle self-distance in Eq. (5.41) belongs to the uncorrected cost.",
+      "hypotheses": "The only state hypotheses are positive semidefiniteness and trace one. Purity and independence of the observables are unnecessary to state the original triangle question.",
+      "nonvacuity": "On ℂ² the maximally mixed state and rank-one projectors provide admissible triples. The hypotheses also admit three distinct full-rank states with arbitrary allowed A.",
+      "quantifiers": "The proposition universally quantifies the three ordered states on the same space, with ω as the middle state, for every admitted Hermitian family A.",
+      "scope_and_credit": "Remark 5.6 asks about a metric and links non-degeneracy to separation. Bunth et al. Theorem 1, Eq. (15), has the same direction with additional purity hypotheses, and their Corollary 4 has a Pauli cost and condition (36).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b2f6582a83484de954fdb07533a659476afa7092b7b9988692340d0b8c14e08",
+  "repository": "lean4human/L4H-20261209-053000-1ECB-DePalmaTrevisanWassersteinTriangle",
+  "reviewer_operation": "site-review-cgFS3z_8KrHHxqpu5Xg8ZakVNqCk4n3hyniIZXodE0E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six rows account for every substantive clause in the frozen finite-dimensional statement, including admissible states, ordered dual marginals, the full squared cost, attainment of its infimum, the correction and its triangle inequality. Equation (5.40) supplies nonnegativity and bounded observables make finite energy automatic here. Remark 5.6 also mentions separation under possible non-degeneracy assumptions. The registered triangle component quantifies the same family at all three pairs and leaves the separate separation question outside its stated scope.",
+  "source_digest": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a",
+  "target_id": "proposition"
+}

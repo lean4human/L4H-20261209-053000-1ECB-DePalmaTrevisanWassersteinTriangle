@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\mathcal H\\) be a finite-dimensional complex Hilbert space and \\(A=(A_j)_{j=1}^k\\) any finite family of self-adjoint observables on \\(\\mathcal H\\).",
+      "id": "finite-dimensional-domain",
+      "lean_fragment": "∀ (n k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ),\n    (∀ j, (A j).IsHermitian) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For density operators \\(\\rho,\\sigma\\), a coupling \\(\\Pi\\) is a density operator on \\(\\mathcal H\\otimes\\mathcal H^*\\) with \\(\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\sigma\\) and \\(\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}\\).",
+      "id": "states-and-transpose-couplings",
+      "lean_fragment": "ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def DePalmaTrevisan.couplings {n : ℕ}\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) :\n    Set (Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ) :=\n  {π | IsState π ∧\n    (fun i j => ∑ b, π (i, b) (j, b)) = σ ∧\n    (fun i j => ∑ a, π (a, i) (a, j)) = ρ.transpose}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_A=\\sum_{j=1}^k (A_j\\otimes I-I\\otimes A_j^{\\mathsf T})^2,\\qquad",
+      "id": "quadratic-observable-cost",
+      "lean_fragment": "∑ j, let B := A j ⊗ₖ 1 - 1 ⊗ₖ (A j).transpose\n       RCLike.re (B * π * B).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_A^2(\\rho,\\sigma)=\\min_{\\Pi\\in\\mathcal C(\\rho,\\sigma)}\\operatorname{tr}(C_A\\Pi).",
+      "id": "minimum-over-couplings",
+      "lean_fragment": "sInf (cost A '' couplings ρ σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_A(\\rho,\\sigma)=\\sqrt{D_A^2(\\rho,\\sigma)\n-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\sigma,\\sigma)\\bigr)}.",
+      "id": "self-cost-correction",
+      "lean_fragment": "Real.sqrt (squaredDistance A ρ σ - (squaredDistance A ρ ρ + squaredDistance A σ σ) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such \\(\\mathcal H\\) and \\(A\\), does every triple of density operators \\(\\rho,\\omega,\\tau\\) satisfy\n\\[\nd_A(\\rho,\\tau)\\le d_A(\\rho,\\omega)+d_A(\\omega,\\tau)\\,?\n\\]",
+      "id": "triangle-proposition",
+      "lean_fragment": "∀ (ρ ω τ : Matrix (Fin n) (Fin n) ℂ),\n      DePalmaTrevisan.IsState ρ → DePalmaTrevisan.IsState ω → DePalmaTrevisan.IsState τ →\n      DePalmaTrevisan.divergence A ρ τ ≤\n        DePalmaTrevisan.divergence A ρ ω + DePalmaTrevisan.divergence A ω τ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ef28a7493b55fd166b28a497539543277334302",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition isolates the finite-dimensional triangle inequality for arbitrary Hermitian observable families and density triples, using the full quantum coupling set with its dual marginal.",
+      "credit": "Giacomo De Palma and Dario Trevisan posed the metric conjecture in Remark 5.6 of arXiv:2307.16268v1. Bunth, Pitrik, Titkos and Virosztek restated it and proved restricted triangle inequalities in Theorem 1 and Corollary 4 of arXiv:2402.13150v4.",
+      "motivation": "De Palma and Trevisan show that the uncorrected quadratic transport distance can have positive self-distance. Their correction subtracts the average squared self-cost to obtain a nonnegative quantity that vanishes on the diagonal.",
+      "statement": "Let \\(\\mathcal H\\) be a finite-dimensional complex Hilbert space and \\(A=(A_j)_{j=1}^k\\) any finite family of self-adjoint observables on \\(\\mathcal H\\). For density operators \\(\\rho,\\sigma\\), a coupling \\(\\Pi\\) is a density operator on \\(\\mathcal H\\otimes\\mathcal H^*\\) with \\(\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\sigma\\) and \\(\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}\\). Write \\(\\mathcal C(\\rho,\\sigma)\\) for the set of these couplings and use the quadratic cost\n\\[\nC_A=\\sum_{j=1}^k (A_j\\otimes I-I\\otimes A_j^{\\mathsf T})^2,\\qquad\nD_A^2(\\rho,\\sigma)=\\min_{\\Pi\\in\\mathcal C(\\rho,\\sigma)}\\operatorname{tr}(C_A\\Pi).\n\\]\nSubtract the mean of the two squared self-costs before taking the square root,\n\\[\nd_A(\\rho,\\sigma)=\\sqrt{D_A^2(\\rho,\\sigma)\n-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\sigma,\\sigma)\\bigr)}.\n\\]\nFor every such \\(\\mathcal H\\) and \\(A\\), does every triple of density operators \\(\\rho,\\omega,\\tau\\) satisfy\n\\[\nd_A(\\rho,\\tau)\\le d_A(\\rho,\\omega)+d_A(\\omega,\\tau)\\,?\n\\]",
+      "title": "Triangle inequality for the modified De Palma–Trevisan quantum Wasserstein distance in finite dimensions"
+    },
+    "zh": {
+      "contribution": "Lean 将有限维三角不等式子问单独形式化，对任意自伴可观测量族和三个密度态量化，采用包含对偶边缘条件的全体量子耦合。",
+      "credit": "Giacomo De Palma 与 Dario Trevisan 在 arXiv:2307.16268v1 的 Remark 5.6 提出度量猜想。Bunth、Pitrik、Titkos 与 Virosztek 在 arXiv:2402.13150v4 重述，并在定理 1 与推论 4 证明有额外假设的三角不等式。",
+      "motivation": "De Palma 与 Trevisan 指出，未修正的二次运输距离可能有正的自距离。他们扣除两项平方自代价的平均值，使修正量为实数且在同一态的一对输入上为零。",
+      "statement": "设 \\(\\mathcal H\\) 为有限维复希尔伯特空间，\\(A=(A_j)_{j=1}^k\\) 为其上任意有限组自伴可观测量。对密度算符 \\(\\rho,\\sigma\\)，令 \\(\\mathcal C(\\rho,\\sigma)\\) 为 \\(\\mathcal H\\otimes\\mathcal H^*\\) 上所有满足 \\(\\operatorname{tr}_{\\mathcal H^*}\\Pi=\\sigma\\) 和 \\(\\operatorname{tr}_{\\mathcal H}\\Pi=\\rho^{\\mathsf T}\\) 的密度算符 \\(\\Pi\\) 的集合。定义二次代价\n\\[\nC_A=\\sum_{j=1}^k (A_j\\otimes I-I\\otimes A_j^{\\mathsf T})^2,\\qquad\nD_A^2(\\rho,\\sigma)=\\min_{\\Pi\\in\\mathcal C(\\rho,\\sigma)}\\operatorname{tr}(C_A\\Pi).\n\\]\n从平方跨态代价中扣除两项平方自代价的平均值，再取平方根，\n\\[\nd_A(\\rho,\\sigma)=\\sqrt{D_A^2(\\rho,\\sigma)\n-\\tfrac12\\bigl(D_A^2(\\rho,\\rho)+D_A^2(\\sigma,\\sigma)\\bigr)}.\n\\]\n对每个这样的 \\(\\mathcal H\\) 和 \\(A\\)，任意三个密度算符 \\(\\rho,\\omega,\\tau\\) 是否都满足\n\\[\nd_A(\\rho,\\tau)\\le d_A(\\rho,\\omega)+d_A(\\omega,\\tau)\\,?\n\\]",
+      "title": "有限维修正 De Palma–Trevisan 量子 Wasserstein 距离的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-053000-1ECB-DePalmaTrevisanWassersteinTriangle",
+  "review_scope": {
+    "boundary_cases": "There are no trace-one states at dimension zero. The empty family contributes zero cost, so its triangle assertion holds. Rank-deficient states are allowed, and coincident states have zero corrected distance.",
+    "correspondence": {
+      "conclusion": "The corrected distance between the first and last states is at most the sum of the two corrected distances through the middle state.",
+      "correspondence": "An orthonormal basis identifies operators with Fin n matrices and partial traces with the two index sums. Trace cyclicity gives the cost equality, compactness identifies infimum and minimum, and Eq. (5.40) gives the nonnegative square-root input.",
+      "definitions": "Definition 5.4 and Eq. (5.15) on p. 14 define quantum couplings on the tensor product with the dual. Eqs. (5.24) and (5.25) give the squared transport cost, and Eq. (5.42) gives the correction.",
+      "hypotheses": "A finite-dimensional complex Hilbert space, a finite family of self-adjoint observables and three density operators. Finite energy holds automatically for each state and the family is fixed across all pairs.",
+      "reviewer": "site-review-cgFS3z_8KrHHxqpu5Xg8ZakVNqCk4n3hyniIZXodE0E",
+      "scope": "The finite-dimensional triangle assertion is the declared scope. Remark 5.6 mentions possible non-degeneracy assumptions for the separate metric requirement of distinguishing different states.",
+      "source_statement": "De Palma and Trevisan, arXiv:2307.16268v1, §5.3, p. 17, Remark 5.6 and Eq. (5.42), restricted to the triangle inequality in finite dimensions."
+    },
+    "dependencies": "The manuscript uses Definition 5.4 and Eqs. (5.24), (5.25), (5.40), and (5.42). The correspondence uses cyclicity of trace, finite-dimensional compactness of the coupling set, and boundedness of the observable family.",
+    "domains": "All natural dimensions and family sizes are admitted, along with each Hermitian family and every positive semidefinite trace-one triple on Fin n. The cost is defined over all density couplings on the product.",
+    "nonvacuity": "Positive-dimensional systems admit density states and product couplings. On ℂ² the observable diag(0,1) and coordinate pure states even give a nonzero corrected cross cost.",
+    "preparer": "site-publication-6ef28a7493b55fd166b28a497539543277334302",
+    "reviewer": "site-review-cgFS3z_8KrHHxqpu5Xg8ZakVNqCk4n3hyniIZXodE0E",
+    "source_sha256": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a",
+    "target_digest": "eeca8c1c5bebb464081a780d146895322acf5dd24299be387009cafb60e1665f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giacomo De Palma",
+      "Dario Trevisan"
+    ],
+    "locator": "§5.3, p. 17, Remark 5.6 and Eq. (5.42), triangle inequality component. Couplings and the cost are defined in Definition 5.4, p. 14, and §5.2, Eqs. (5.24)–(5.25), p. 15.",
+    "path": "README.md",
+    "prior_credit": "De Palma and Trevisan proposed the self-cost correction and conjectured its metric property in Remark 5.6. Bunth, Pitrik, Titkos, and Virosztek rephrased the conjecture for finite-energy states on separable Hilbert spaces. Their Theorem 1 proves the triangle inequality for a pure middle state or two pure endpoints, and Corollary 4 proves it under condition (36) for the symmetric Pauli qubit cost.",
+    "revision": "6ef28a7493b55fd166b28a497539543277334302",
+    "sha256": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a"
+  },
+  "source_digest": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a",
+  "sources": {
+    "README.md": {
+      "sha256": "2be2f242bb57a7104b5ac4fcc4868dc16975fbdaa72134331a7c521e28a15f9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker\n\ndef DePalmaTrevisan.IsState {ι : Type} [Fintype ι] [DecidableEq ι]\n    (ρ : Matrix ι ι ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\nnoncomputable def DePalmaTrevisan.couplings {n : ℕ}\n    (ρ σ : Matrix (Fin n) (Fin n) ℂ) :\n    Set (Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ) :=\n  {π | IsState π ∧\n    (fun i j => ∑ b, π (i, b) (j, b)) = σ ∧\n    (fun i j => ∑ a, π (a, i) (a, j)) = ρ.transpose}\n\nnoncomputable def DePalmaTrevisan.cost {n k : ℕ}\n    (A : Fin k → Matrix (Fin n) (Fin n) ℂ)\n    (π : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ) : ℝ :=\n  ∑ j, let B := A j ⊗ₖ 1 - 1 ⊗ₖ (A j).transpose\n       RCLike.re (B * π * B).trace\n\nnoncomputable def DePalmaTrevisan.squaredDistance {n k : ℕ}\n    (A : Fin k → Matrix (Fin n) (Fin n) ℂ) (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sInf (cost A '' couplings ρ σ)\n\nnoncomputable def DePalmaTrevisan.divergence {n k : ℕ}\n    (A : Fin k → Matrix (Fin n) (Fin n) ℂ) (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  Real.sqrt (squaredDistance A ρ σ - (squaredDistance A ρ ρ + squaredDistance A σ σ) / 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ),\n    (∀ j, (A j).IsHermitian) →\n    ∀ (ρ ω τ : Matrix (Fin n) (Fin n) ℂ),\n      DePalmaTrevisan.IsState ρ → DePalmaTrevisan.IsState ω → DePalmaTrevisan.IsState τ →\n      DePalmaTrevisan.divergence A ρ τ ≤\n        DePalmaTrevisan.divergence A ρ ω + DePalmaTrevisan.divergence A ω τ\n",
+    "state": "preparing",
+    "target_digest": "eeca8c1c5bebb464081a780d146895322acf5dd24299be387009cafb60e1665f"
+  },
+  "target_id": "proposition"
+}
